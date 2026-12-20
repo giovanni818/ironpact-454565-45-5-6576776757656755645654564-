@@ -1,181 +1,225 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>IronPact</title>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>IronPact</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IronPact"><meta name="theme-color" content="#D4A359">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IronPact">
+<meta name="theme-color" content="#D4A359">
+<script src="https://cloudflare.com"></script>
 <style>
 :root{--o:#D4A359;--c:#F2F2F7;--b:#D1D1D6;--k:#111;--g:#3A3A3C;--gr:#34C759;--or:#FF9500;--rd:#FF3B30;color-scheme:light}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--o);color:var(--k);font:16px/1.35 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--o);color:var(--k);font:16px/1.35 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
 #car{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #car::-webkit-scrollbar{display:none}
 section{flex:0 0 100%;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}
-h1{font-size:30px;margin:0 0 12px;font-weight:800}h3{margin:0 0 8px;font-size:17px}h2{margin:0 0 12px}
+h1{font-size:30px;margin:0 0 12px;font-weight:800}
+h3{margin:0 0 8px;font-size:17px}
+h2{margin:0 0 12px}
 .cd{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:14px;margin:0 0 12px;box-shadow:0 4px 16px #0002}
 .sub{color:var(--g);font-size:13px}
 input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--b);border-radius:14px;background:#fff;font:inherit;color:var(--k);margin:4px 0}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.f0{flex:0 0 auto}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row>.f0{flex:0 0 auto}
 .btn{border:0;border-radius:999px;padding:11px 18px;font:600 15px inherit;font-family:inherit;background:#fff;color:var(--k);border:1px solid var(--b);cursor:pointer}
-.k{background:var(--k);color:#fff}.gr{background:var(--gr);color:#fff;border:0}.rd{background:var(--rd);color:#fff;border:0}.w{width:100%;margin-top:6px}
+.k{background:var(--k);color:#fff}
+.gr{background:var(--gr);color:#fff;border:0}
+.rd{background:var(--rd);color:#fff;border:0}
+.w{width:100%;margin-top:6px}
 .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
-.pill{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--c);border:1px solid var(--b);margin:0 6px 8px 0;font-weight:600;cursor:pointer;color:var(--g)}.pill.on{background:var(--k);color:#fff}
-#acc{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:20;display:flex;gap:8px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 6px 18px #0003;cursor:pointer;max-width:75vw}
-#acc .a{font-size:22px}#acc b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}#acc i{font-style:normal;font-size:12px;color:var(--g)}
+.pill{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--c);border:1px solid var(--b);margin:0 6px 8px 0;font-weight:600;cursor:pointer;color:var(--g)}
+.pill.on{background:var(--k);color:#fff}
+#acc{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:20;display:flex;gap:8px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 6px 18px #0003;cursor:pointer;max-width:75vw;min-height:36px;min-width:80px}
+#acc .a{font-size:22px}
+#acc b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+#acc i{font-style:normal;font-size:12px;color:var(--g)}
 #acc u{position:absolute;top:-4px;left:-4px;width:16px;height:16px;border-radius:50%;background:var(--rd);border:2px solid var(--o)}
-#tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;background:var(--c);border:1px solid var(--b);border-radius:999px;padding:5px;box-shadow:0 6px 18px #0003}
-#tabs button{flex:1;border:0;background:none;border-radius:999px;padding:9px 2px;font:600 12px inherit;font-family:inherit;color:var(--g)}#tabs button.on{background:var(--k);color:#fff}
-#md{position:fixed;inset:0;z-index:30;background:#0007;display:none;align-items:flex-end}#md.s{display:flex}
+#tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;background:var(--c);border:1px solid var(--b);border-radius:999px;padding:5px;box-shadow:0 6px 18px #0003;min-height:46px}
+#tabs button{flex:1;border:0;background:none;border-radius:999px;padding:9px 2px;font:600 12px inherit;font-family:inherit;color:var(--g);cursor:pointer}
+#tabs button.on{background:var(--k);color:#fff}
+#md{position:fixed;inset:0;z-index:30;background:#0007;display:none;align-items:flex-end}
+#md.s{display:flex}
 #mb{background:var(--c);width:100%;max-height:92dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.ab{font-size:28px;padding:4px 8px;border-radius:16px;cursor:pointer}.ab.on{background:#fff;outline:2px solid var(--k)}
-.ban{background:var(--rd);color:#fff;border-radius:20px;padding:12px 14px;margin-bottom:12px;font-weight:600}.ban .btn{margin-top:8px}
+.ab{font-size:28px;padding:4px 8px;border-radius:16px;cursor:pointer;display:inline-block}
+.ab.on{background:#fff;outline:2px solid var(--k)}
+.ban{background:var(--rd);color:#fff;border-radius:20px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.ban .btn{margin-top:8px}
 video{width:100%;border-radius:16px;background:#000;margin:6px 0}
-.mt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--b)}.mt:first-of-type{border:0}
-</style></head><body>
+.mt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--b)}
+.mt:first-of-type{border:0}
+</style>
+</head>
+<body>
 <div id="acc" onclick="openProfile()"></div>
 <main id="car">
-<section id="s0"></section><section id="s1"><h1>Sfide</h1><div id="frm"></div><div id="chl"></div></section><section id="s2"></section><section id="s3"></section>
+  <section id="s0"></section>
+  <section id="s1"><h1>Sfide</h1><div id="frm"></div><div id="chl"></div></section>
+  <section id="s2"></section>
+  <section id="s3"></section>
 </main>
-<nav id="tabs"></nav><div id="md"><div id="mb"></div></div>
+<nav id="tabs"></nav>
+<div id="md"><div id="mb"></div></div>
+
 <script>
-const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=null;try{S=JSON.parse(localStorage.getItem('ip')||'null')}catch(e){}
-S=S||{me:null,w:[],tasks:[],tm:'',done:{},groups:[],chs:[],sc:{},ap:{},sim:0,cur:null};
-const save=()=>{try{localStorage.setItem('ip',JSON.stringify(S))}catch(e){}},now=()=>Date.now()+S.sim,uid=()=>Math.random().toString(36).slice(2,8),DAY=864e5;
-const G=id=>S.groups.find(g=>g.id===id),cg=()=>G(S.cur)||S.groups[0],full=()=>S.me.n+' '+S.me.s;
-const mm=()=>({u:S.me.u,n:full(),a:S.me.a}),mem=(g,u)=>(G(g)?G(g).members.find(x=>x.u===u):null)||{n:'?',a:'🙂'};
-const pts=(g,u)=>(S.sc[g]||{})[u]||0,mk=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()},dk=t=>{const d=new Date(t);return mk(t)+'-'+d.getDate()};
-const MB=b=>(b/1048576).toFixed(1)+' MB',AV=['💪','🏃','⚽','🏋️','🚴','🥊','🧗','🙂'];
-function applyScore(g,u,d,k){if(S.ap[k])return;S.ap[k]=1;(S.sc[g]=S.sc[g]||{})[u]=pts(g,u)+d;save();render()}
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S = null;
+try { S = JSON.parse(localStorage.getItem('ip') || 'null'); } catch(e) {}
+S = S || {me:null, w:[], tasks:[], tm:'', done:{}, groups:[], chs:[], sc:{}, ap:{}, sim:0, cur:null};
+
+const save = () => { try { localStorage.setItem('ip', JSON.stringify(S)); } catch(e) {} };
+const now = () => Date.now() + S.sim;
+const uid = () => Math.random().toString(36).slice(2, 8);
+const DAY = 864e5;
+const G = id => S.groups.find(g => g.id === id);
+const cg = () => G(S.cur) || S.groups[0];
+const full = () => S.me.n + ' ' + S.me.s;
+const mm = () => ({u: S.me.u, n: full(), a: S.me.a});
+const mem = (g, u) => (G(g) ? G(g).members.find(x => x.u === u) : null) || {n:'?', a:'🙂'};
+const pts = (g, u) => (S.sc[g] || {})[u] || 0;
+const mk = t => { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth(); };
+const dk = t => { const d = new Date(t); return mk(t) + '-' + d.getDate(); };
+const MB = b => (b / 1048576).toFixed(1) + ' MB';
+const AV = ['💪','🏃','⚽','🏋️','🚴','🥊','🧗','🙂'];
+
+function applyScore(g, u, d, k) {
+  if (S.ap[k]) return;
+  S.ap[k] = 1;
+  (S.sc[g] = S.sc[g] || {})[u] = pts(g, u) + d;
+  save();
+  render();
+}
+
 /* IndexedDB */
-let db;const idb=new Promise(r=>{try{const q=indexedDB.open('ip',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
-const tx=(m,f)=>idb.then(()=>new Promise(r=>{try{const t=db.transaction('v',m),o=f(t.objectStore('v'));t.oncomplete=()=>r(o&&o.result);t.onerror=()=>r()}catch(e){r()}}));
-const vPut=(k,b)=>tx('readwrite',s=>s.put(b,k)),vGet=k=>tx('readonly',s=>s.get(k)),vDel=k=>tx('readwrite',s=>s.delete(k));
+let db;
+const idb = new Promise(r => {
+  try {
+    const q = indexedDB.open('ip', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('v');
+    q.onsuccess = () => { db = q.result; r(); };
+    q.onerror = () => r();
+  } catch(e) { r(); }
+});
+const tx = (m, f) => idb.then(() => new Promise(r => {
+  try {
+    const t = db.transaction('v', m);
+    const o = f(t.objectStore('v'));
+    t.oncomplete = () => r(o && o.result);
+    t.onerror = () => r();
+  } catch(e) { r(); }
+}));
+const vPut = (k, b) => tx('readwrite', s => s.put(b, k));
+const vGet = k => tx('readonly', s => s.get(k));
+const vDel = k => tx('readwrite', s => s.delete(k));
+
 /* P2P */
-let peer,conns={},seen={},net=0,rx={};const CH=16384;
-function initP2P(){if(!window.Peer||!S.me){setNet(0);return}
-try{peer=new Peer('ip-'+S.me.u,{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:openrelay.metered.ca:80'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turns:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]}});peer.on('open',()=>{setNet(1);retry()});peer.on('connection',setup);peer.on('disconnected',()=>setNet(0));peer.on('error',e=>{if(e.type!=='peer-unavailable')setNet(0)})}catch(e){setNet(0)}}
-function setNet(v){net=v;render()}
-function link(u){if(!peer||peer.destroyed||(conns[u]&&conns[u].open))return;try{setup(peer.connect('ip-'+u,{reliable:true}))}catch(e){}}
-function retry(){if(peer&&peer.disconnected&&!peer.destroyed)try{peer.reconnect()}catch(e){}S.groups.forEach(g=>g.members.forEach(m=>m.u!==S.me.u&&link(m.u)))}
-function setup(c){const u=c.peer.slice(3);c.on('open',()=>{conns[u]=c;seen[u]=Date.now();c.send({t:'hi',u:S.me.u,n:full(),a:S.me.a,gs:S.groups.map(g=>g.id)});flush(u);render()});
-c.on('data',d=>onMsg(u,d));c.on('close',()=>{if(conns[u]===c)delete conns[u];render()});c.on('error',()=>{})}
-const on=u=>u===S.me.u||(conns[u]&&conns[u].open&&Date.now()-(seen[u]||0)<12000);
-setInterval(()=>{Object.values(conns).forEach(c=>{try{c.open&&c.send({t:'p'})}catch(e){}});if(peer)retry();render()},5000);
-function onMsg(u,d){seen[u]=Date.now();const cn=conns[u],c=d.id&&S.chs.find(x=>x.id===d.id);
-if(d.t==='hi'){const mine=[];S.groups.forEach(g=>{if(d.gs.includes(g.id)){let m=g.members.find(x=>x.u===u);if(!m)g.members.push({u,n:d.n,a:d.a});else{m.n=d.n;m.a=d.a}mine.push({id:g.id,name:g.name,members:g.members})}});save();cn.send({t:'g',gs:mine});render()}
-else if(d.t==='g'){d.gs.forEach(x=>{const g=G(x.id);if(!g)return;if(/^Gruppo /.test(g.name))g.name=x.name;x.members.forEach(m=>{if(!g.members.some(y=>y.u===m.u))g.members.push(m);else if(m.u!==S.me.u){const y=g.members.find(y=>y.u===m.u);if(y.n==='Atleta')Object.assign(y,m)}});g.members.forEach(m=>m.u!==S.me.u&&link(m.u))});save();render()}
-else if(d.t==='sc'){applyScore(d.g,d.u,d.d,d.k)}
-else if(d.t==='chal'){if(G(d.c.gid)&&!S.chs.some(x=>x.id===d.c.id)){S.chs.push({...d.c,dl:now()+d.c.dur,q:''});save();render()}}
-else if(d.t==='sub'&&c&&c.from===S.me.u){c.st='pending';c.rem=d.rem;c.reason='';c.vs=0;if(d.hasv)rx[d.id]={p:[],type:d.type};else{c.hasv=0;c.vdel=0}save();render()}
-else if(d.t==='vc'&&rx[d.id]){rx[d.id].p[d.i]=d.d}
-else if(d.t==='ve'&&rx[d.id]&&c){const b=new Blob(rx[d.id].p,{type:rx[d.id].type});delete rx[d.id];vPut(d.id,b).then(()=>{c.hasv=1;c.vdel=0;c.vsz=b.size;save();render()})}
-else if(d.t==='ver'&&c&&c.to===S.me.u){c.st=d.st;c.reason=d.reason||'';c.rem=d.rem;if(d.st==='active')c.dl=now()+Math.max(d.rem,0);if(d.st==='approved')applyScore(c.gid,c.to,c.reward,c.id+'a');save();render()}}
-function flush(u){const cn=conns[u];if(!cn||!cn.open)return;S.chs.forEach(c=>{if(!c.q)return;
-if(c.q==='chal'&&c.from===S.me.u&&c.to===u){cn.send({t:'chal',c:{...c,q:'',hasv:0}});c.q=''}
-else if(c.q==='sub'&&c.to===S.me.u&&c.from===u)sendVid(c,cn);
-else if(c.q==='ver'&&c.from===S.me.u&&c.to===u){cn.send({t:'ver',id:c.id,st:c.st,reason:c.reason,rem:c.rem});c.q=''}});save()}
-async function sendVid(c,cn){c.q='';const b=await vGet(c.id);cn.send({t:'sub',id:c.id,rem:c.rem,hasv:!!b,type:b?b.type:''});
-if(b){const buf=await b.arrayBuffer();for(let i=0;i*CH<buf.byteLength;i++){cn.send({t:'vc',id:c.id,i,d:buf.slice(i*CH,(i+1)*CH)});if(i%8==7)await new Promise(r=>setTimeout(r,20))}cn.send({t:'ve',id:c.id})}
-c.vs=1;save();render()}
-function bcast(m,g){const gr=G(g);gr&&gr.members.forEach(x=>{const c=conns[x.u];if(c&&c.open)try{c.send(m)}catch(e){}})}
-/* PWA */
-try{const ic='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#D4A359"/><text x="256" y="350" font-size="260" text-anchor="middle">💪</text></svg>');
-const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:'IronPact',short_name:'IronPact',display:'standalone',background_color:'#D4A359',theme_color:'#D4A359',start_url:location.href,icons:[{src:ic,sizes:'512x512',type:'image/svg+xml'}]}));document.head.append(l);
-const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.append(a)}catch(e){}
-/* UI base */
-const T=['Oggi','Sfide','Gruppi & P2P','Classifiche'];
-$('#tabs').innerHTML=T.map((t,i)=>`<button onclick="go(${i})">${t}</button>`).join('');
-const go=i=>$('#car').scrollTo({left:i*$('#car').clientWidth,behavior:'smooth'});
-$('#car').onscroll=()=>{const i=Math.round($('#car').scrollLeft/$('#car').clientWidth);document.querySelectorAll('#tabs button').forEach((b,j)=>b.classList.toggle('on',i===j))};$('#car').onscroll();
-function openM(h,lock){$('#mb').innerHTML=h;$('#md').classList.add('s');$('#md').onclick=lock?null:e=>{if(e.target.id==='md')closeM()}}
-const closeM=()=>$('#md').classList.remove('s');
-const due=()=>S.me&&(!S.w.length||now()-S.w[S.w.length-1].d>=7*DAY);
-function render(){if(!S.me)return;const g=cg();$('#acc').innerHTML=(due()?'<u></u>':'')+`<span class=a>${S.me.a}</span><div><b>${esc(full())}</b><i>${g?esc(g.name)+' · '+pts(g.id,S.me.u)+' pt':'Nessun gruppo'}</i></div>`;
-rOggi();rList();rGrp();rRank()}
-function rOggi(){const t=now();let h=`<h1>Oggi</h1>`;
-if(due())h+=`<div class=ban>È passata una settimana: registra il nuovo peso.<br><button class=btn onclick="openProfile()">Registra peso</button></div>`;
-if(S.tm!==mk(t))h+=`<div class=ban style="background:var(--or)">Nuovo mese: rinnova la scheda esercizi.<br><button class=btn onclick="S.tm=mk(now());save();render()">Conferma scheda</button></div>`;
-const d=S.done[dk(t)]||{},n=S.tasks.filter(x=>d[x.id]).length;
-h+=`<div class=cd><h3>Scheda mensile <span class=sub>${n}/${S.tasks.length} fatti</span></h3>`+S.tasks.map(x=>`<div class=mt><input type=checkbox class=f0 style="width:24px" ${d[x.id]?'checked':''} onchange="tick('${x.id}',this.checked)"><input value="${esc(x.t)}" onchange="editT('${x.id}',this.value)"><button class="btn rd f0" onclick="delT('${x.id}')">✕</button></div>`).join('')||'<p class=sub>Nessun esercizio: aggiungine uno.</p>';
-h+=`<div class=row style="margin-top:8px"><input id=nt placeholder="Es. 50 flessioni"><button class="btn k f0" onclick="addT()">Aggiungi</button></div></div>`;$('#s0').innerHTML=h}
-const tick=(i,v)=>{const k=dk(now());(S.done[k]=S.done[k]||{})[i]=v;save();rOggi()},editT=(i,v)=>{S.tasks.find(x=>x.id===i).t=v;save()},delT=i=>{S.tasks=S.tasks.filter(x=>x.id!==i);save();rOggi()};
-function addT(){const v=$('#nt').value.trim();if(!v)return;S.tasks.push({id:uid(),t:v});if(!S.tm)S.tm=mk(now());save();rOggi()}
-/* profilo */
-let pa='🙂';
-function openProfile(first){const m=S.me||{n:'',s:'',a:'🙂'};pa=m.a;
-let h=`<h2>${first?'Benvenuto in IronPact':'Profilo personale'}</h2><div>${AV.map(a=>`<span class="ab ${a===pa?'on':''}" onclick="pa='${a}';document.querySelectorAll('.ab').forEach(e=>e.classList.toggle('on',e.textContent===pa))">${a}</span>`).join('')}</div>
-<div class=row><input id=pn placeholder="Nome" value="${esc(m.n)}"><input id=ps placeholder="Cognome" value="${esc(m.s)}"></div>
-<div class=row><input id=ph type=number placeholder="Altezza (cm)" value="${m.h||''}">${first?'<input id=pw type=number step=.1 placeholder="Peso iniziale (kg)">':''}</div>
-<button class="btn k w" onclick="saveP(${!!first})">Salva profilo</button>`;
-if(!first){const w=S.w,l=w[w.length-1],p=w[w.length-2],df=l&&p?(l.k-p.k):null;
-h+=`<div class=cd style="margin-top:14px"><h3>Peso settimanale ${l?`<span class=sub>· ${l.k} kg</span>`:''} ${df!==null?`<span style="color:${df<=0?'var(--gr)':'var(--rd)'}">${df>0?'+':''}${df.toFixed(1)} kg</span>`:''}</h3>${spark()}
-<div class=row><input id=nw type=number step=.1 placeholder="Peso attuale (kg)"><button class="btn gr f0" onclick="addW()">Registra</button></div>
-<button class="btn w" onclick="S.sim+=7*DAY;save();render();openProfile()">Simula nuova settimana</button>
-${w.slice().reverse().slice(0,8).map(x=>`<div class=mt><span class=sub>${new Date(x.d).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'})}</span><b>${x.k} kg</b></div>`).join('')}</div>`;
-const vs=S.chs.filter(c=>c.hasv).reduce((a,c)=>a+(c.vsz||0),0);
-h+=`<div class=cd><h3>Spazio video: ${MB(vs)}</h3><button class="btn rd w" onclick="purge()">Svuota tutti i video conclusi</button></div><button class="btn w" onclick="demo()">Carica dati demo</button><button class="btn w" onclick="closeM()">Chiudi</button>`}
-openM(h,first)}
-function spark(){const w=S.w.slice(-12);if(w.length<2)return'';const a=w.map(x=>x.k),mn=Math.min(...a),r=Math.max(...a)-mn||1;
-return`<svg viewBox="0 0 300 80" width="100%"><polyline fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${w.map((x,i)=>(10+i*280/(w.length-1))+','+(70-(x.k-mn)/r*60)).join(' ')}"/></svg>`}
-function saveP(first){const n=$('#pn').value.trim(),s=$('#ps').value.trim();if(!n)return;
-if(first){S.me={u:uid()+uid(),n,s,h:+$('#ph').value||0,a:pa};const k=+$('#pw').value;if(k)S.w.push({d:now(),k});initP2P()}
-else{Object.assign(S.me,{n,s,h:+$('#ph').value||0,a:pa});S.groups.forEach(g=>{const m=g.members.find(x=>x.u===S.me.u);if(m)Object.assign(m,mm())})}
-save();closeM();render();const q=new URLSearchParams(location.search).get('room');if(first&&q)join(q)}
-function addW(){const k=+$('#nw').value;if(!k)return;S.w.push({d:now(),k});save();render();openProfile()}
-async function purge(){for(const c of S.chs)if(c.hasv&&['approved','failed'].includes(c.st)){await vDel(c.id);c.hasv=0;c.vdel=1}save();render();openProfile()}
-/* gruppi */
-function mkGroup(){const v=$('#gn').value.trim();if(!v)return;const id=uid();S.groups.push({id,name:v,owner:S.me.u,members:[mm()]});S.cur=id;save();render()}
-function join(code){const[o,id]=(code||'').trim().split('.');if(!id||G(id))return;S.groups.push({id,name:'Gruppo '+id,owner:o,members:[{u:o,n:'Atleta',a:'🙂'},mm()]});S.cur=id;save();link(o);render()}
-function rGrp(){const st=net?['Online','var(--gr)']:['Offline','var(--rd)'];let h=`<h1>Gruppi & P2P</h1><div class=cd><span class=dot style="background:${st[1]}"></span><b>Connessione P2P: ${st[0]}</b><div class=sub>Il tuo ID: ${S.me.u}</div></div>
-<div class=cd><h3>Nuovo gruppo</h3><div class=row><input id=gn placeholder="Es. Palestra"><button class="btn k f0" onclick="mkGroup()">Crea</button></div>
-<h3 style="margin-top:10px">Unisciti con codice</h3><div class=row><input id=gj placeholder="Codice stanza"><button class="btn f0" onclick="join($('#gj').value)">Entra</button></div></div>`;
-S.groups.forEach(g=>{h+=`<div class=cd><h3>${esc(g.name)}</h3><div class=sub>Codice: <b style="user-select:all">${g.owner}.${g.id}</b></div>`+g.members.map(m=>`<div class=mt><span>${m.a} ${esc(m.n)}</span><span><span class=dot style="background:${on(m.u)?'var(--gr)':'var(--rd)'}"></span>${on(m.u)?'ONLINE':'OFFLINE'}</span></div>`).join('')+'</div>'});
-if(!document.activeElement||!['gn','gj'].includes(document.activeElement.id))$('#s2').innerHTML=h}
-/* classifiche */
-function rRank(){let h=`<h1>Classifiche</h1><div>`+S.groups.map(g=>`<span class="pill ${g.id===cg().id?'on':''}" onclick="S.cur='${g.id}';save();render()">${esc(g.name)}</span>`).join('')+'</div>';
-const g=cg();if(g)h+=`<div class=cd>`+g.members.slice().sort((a,b)=>pts(g.id,b.u)-pts(g.id,a.u)).map((m,i)=>`<div class=mt><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${m.a} ${esc(m.n)}</span><b style="font-size:20px">${pts(g.id,m.u)}</b></div>`).join('')+'</div>';else h+='<p class=sub>Crea un gruppo per iniziare.</p>';$('#s3').innerHTML=h}
-/* sfide */
-let sel=[];
-function rForm(){const g=cg();if(!g){$('#frm').innerHTML='<div class=cd>Crea prima un gruppo.</div>';return}
-$('#frm').innerHTML=`<div class=cd><h3>Lancia una sfida</h3><select id=cG onchange="S.cur=this.value;sel=[];rForm();render()">${S.groups.map(x=>`<option value="${x.id}" ${x.id===g.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
-<div style="margin:6px 0">${g.members.filter(m=>m.u!==S.me.u).map(m=>`<span class="pill ${sel.includes(m.u)?'on':''}" onclick="selF('${m.u}')">${m.a} ${esc(m.n)}</span>`).join('')||'<span class=sub>Nessun amico nel gruppo.</span>'}</div>
-<textarea id=cT rows=2 placeholder="Sfida (testo libero)"></textarea>
-<div class=row><input id=cN type=number min=1 value=30><select id=cU><option value=60000>Minuti</option><option value=3600000>Ore</option><option value=86400000>Giorni</option></select></div>
-<div class=row><input id=cP type=number value=20 placeholder="Penalità pt"><input id=cR type=number value=20 placeholder="Premio pt"></div>
-<input id=cX placeholder="Penitenza extra (testo libero)"><label class=row style="margin:6px 0"><span>Prova video obbligatoria</span><input id=cV type=checkbox checked class=f0 style="width:26px"></label>
-<button class="btn k w" onclick="launch()">Lancia sfida</button></div>`}
-const selF=u=>{const t=$('#cT')?$('#cT').value:'';sel=sel.includes(u)?sel.filter(x=>x!==u):[...sel,u];rForm();$('#cT').value=t};
-function launch(){const t=$('#cT').value.trim(),g=cg(),n=+$('#cN').value;if(!t||!sel.length||!n)return;
-sel.forEach(f=>{const c={id:uid()+uid(),gid:g.id,from:S.me.u,to:f,text:t,dur:n*$('#cU').value,rem:n*$('#cU').value,pen:+$('#cP').value||0,reward:+$('#cR').value||0,extra:$('#cX').value.trim(),vid:$('#cV').checked,st:'active',q:'chal',hasv:0};c.dl=now()+c.dur;S.chs.push(c);flush(f)});sel=[];save();rForm();render()}
-const fmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return(s>=86400?Math.floor(s/86400)+'g ':'')+String(Math.floor(s%86400/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const cdn=c=>`<b class=cdn data-id="${c.id}">${fmt(c.st==='ac
-const chip=(t,c)=>`<span class=chip style="background:${c}">${t}</span>`;
-function card(c){const me=c.to===S.me.u,mine=c.from===S.me.u,who=me?'Da '+esc(mem(c.gid,c.from).n):'Per '+esc(mem(c.gid,c.to).n);
-let h=`<div class=cd><div class=sub>${esc(G(c.gid)?G(c.gid).name:'')} · ${who}</div><h3>${esc(c.text)}</h3><div class=sub>Premio +${c.reward} pt · Penalità −${c.pen} pt${c.extra?' · '+esc(c.extra):''}${c.vid?' · 🎥 video':''}</div>`;
-if(c.st==='active')h+=`<div>⏱ ${cdn(c)}</div>${c.reason?`<div style="color:var(--rd)">Rifiutata: ${esc(c.reason)}</div>`:''}`;
-if(c.st==='active'&&me)h+=c.vid?`<label class="btn k w" style="display:block;text-align:center">Registra / allega video<input type=file accept="video/*" capture hidden onchange="subm('${c.id}',this.files[0])"></label>`:`<button class="btn k w" onclick="subm('${c.id}')">Segna come completata</button>`;
-if(c.st==='pending'){h+=chip('In attesa di verifica','var(--or)')+` ⏸ ${cdn(c)}`;if(me&&(c.q||(c.hasv&&!c.vs)))h+=' '+chip('In sincronizzazione P2P','var(--or)');
-if(mine){h+=c.hasv?`<video data-id="${c.id}" controls playsinline></video>`:'<p class=sub>Nessun video allegato.</p>';h+=`<input id="rj-${c.id}" placeholder="Motivo del rifiuto"><div class=row><button class="btn gr" onclick="appr('${c.id}')">Approva Video</button><button class="btn rd" onclick="rej('${c.id}')">Rifiuta Video</button></div>`}}
-if(c.st==='approved')h+=chip('Approvata','var(--gr)');if(c.st==='failed')h+=chip('Scaduta · penitenza','var(--rd)');
-if(c.vdel)h+=` ${chip('Video eliminato per risparmio memoria','var(--g)')}`;
-else if(c.hasv&&(c.st!=='pending'||!mine))h+=`<button class="btn w" style="color:var(--rd)" onclick="delV('${c.id}')">🗑 Elimina Video${c.vsz?' ('+MB(c.vsz)+')':''}</button>`;
-return h+'</div>'}
-function rList(){const A=S.chs.filter(c=>G(c.gid)),sec=(t,l)=>l.length?`<h3 style="margin:14px 4px 8px">${t}</h3>`+l.map(card).join(''):'';
-$('#chl').innerHTML=sec('Da Verificare',A.filter(c=>c.from===S.me.u&&c.st==='pending'))+sec('Le mie sfide',A.filter(c=>c.to===S.me.u&&['active','pending'].includes(c.st)))+sec('Lanciate',A.filter(c=>c.from===S.me.u&&c.st==='active'))+sec('Storico',A.filter(c=>['approved','failed'].includes(c.st)).reverse());
-document.querySelectorAll('video[data-id]').forEach(async v=>{const b=await vGet(v.dataset.id);if(b)v.src=URL.createObjectURL(b)})}
-async function subm(id,f){const c=S.chs.find(x=>x.id===id);c.st='pending';c.rem=Math.max(c.dl-now(),0);c.reason='';c.q='sub';c.vs=0;if(f){await vPut(id,f);c.hasv=1;c.vsz=f.size;c.vdel=0}save();render();flush(c.from)}
-function appr(id){const c=S.chs.find(x=>x.id===id);c.st='approved';c.q='ver';applyScore(c.gid,c.to,c.reward,id+'a');bcast({t:'sc',g:c.gid,u:c.to,d:c.reward,k:id+'a'},c.gid);save();render();flush(c.to)}
-function rej(id){const c=S.chs.find(x=>x.id===id);c.reason=$('#rj-'+id).value.trim()||'Prova non valida';c.st='active';c.dl=now()+Math.max(c.rem,0);c.q='ver';save();render();flush(c.to)}
-async function delV(id){const c=S.chs.find(x=>x.id===id);await vDel(id);c.hasv=0;c.vdel=1;save();render()}
-setInterval(()=>{if(!S.me)return;S.chs.forEach(c=>{if(c.st==='active'&&now()>c.dl&&(c.from===S.me.u||c.to===S.me.u)){c.st='failed';applyScore(c.gid,c.to,-c.pen,c.id+'f');if(c.from===S.me.u)bcast({t:'sc',g:c.gid,u:c.to,d:-c.pen,k:c.id+'f'},c.gid);save();render()}});
-document.querySelectorAll('.cdn').forEach(e=>{const c=S.chs.find(x=>x.id===e.dataset.id);if(!c)return;const v=c.st==='active'?c.dl-now():c.rem;e.textContent=fmt(v);e.style.color=c.st==='active'&&v<3e5?'var(--rd)':''})},1000);
-/* demo */
-function mkVid(){return new Promise(r=>{try{const cv=document.createElement('canvas');cv.width=160;cv.height=120;const x=cv.getContext('2d'),mr=new MediaRecorder(cv.captureStream(15)),p=[];mr.ondataavailable=e=>p.push(e.data);mr.onstop=()=>r(new Blob(p,{type:mr.mimeType||'video/webm'}));let f=0;const t=setInterval(()=>{x.fillStyle='#34C759';x.fillRect(0,0,160,120);x.fillStyle='#111';x.font='bold 22px sans-serif';x.fillText('DEMO '+f++,40,66)},66);mr.start();setTimeout(()=>{clearInterval(t);mr.stop()},1500)}catch(e){r(new Blob(['demo'],{type:'video/webm'}))}})}
-async function demo(){const A={u:'dm1',n:'Marco Rossi',a:'💪'},B={u:'dm2',n:'Giulia Bianchi',a:'🏃'},C={u:'dm3',n:'Luca Verdi',a:'⚽'};
-if(!G('demoP'))S.groups.push({id:'demoP',name:'Palestra',owner:S.me.u,members:[mm(),A,B]});if(!G('demoC'))S.groups.push({id:'demoC',name:'Calcetto',owner:S.me.u,members:[mm(),C,A]});
-S.sc.demoP={dm1:60,dm2:40,[S.me.u]:30};S.sc.demoC={dm3:50,dm1:20,[S.me.u]:10};S.cur='demoP';
-if(!S.tasks.length){S.tasks=[{id:'t1',t:'50 flessioni'},{id:'t2',t:'5 km di corsa'},{id:'t3',t:'2 min di plank'}];S.tm=mk(now())}
-const b=await mkVid();await vPut('dmc1',b);S.chs=S.chs.filter(c=>c.id!=='dmc1');S.chs.push({id:'dmc1',gid:'demoP',from:S.me.u,to:'dm1',text:'50 flessioni in 2 minuti',dur:36e5,rem:18e5,dl:0,pen:20,reward:20,extra:'Offri il caffè',vid:true,st:'pending',q:'',hasv:1,vsz:b.size,vs:1});
-save();closeM();rForm();render();go(1)}
-/* avvio */
-render();rForm();if(S.me)initP2P();else openProfile(true);
-</script></body></html>
+let peer, conns = {}, seen = {}, net = 0, rx = {};
+const CH = 16384;
+
+function initP2P() {
+  if (!window.Peer || !S.me) { setNet(0); return; }
+  try {
+    peer = new Peer('ip-' + S.me.u, {
+      config: {
+        iceServers: [
+          {urls:'stun:https://google.com'},
+          {urls:'stun:openrelay.metered.ca:80'},
+          {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+          {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+          {urls:'turns:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}
+        ]
+      }
+    });
+    peer.on('open', () => { setNet(1); retry(); });
+    peer.on('connection', setup);
+    peer.on('disconnected', () => setNet(0));
+    peer.on('error', e => { if (e.type !== 'peer-unavailable') setNet(0); });
+  } catch(e) { setNet(0); }
+}
+
+function setNet(v) { net = v; render(); }
+function link(u) {
+  if (!peer || peer.destroyed || (conns[u] && conns[u].open)) return;
+  try { setup(peer.connect('ip-' + u, {reliable: true})); } catch(e) {}
+}
+function retry() {
+  if (peer && peer.disconnected && !peer.destroyed) {
+    try { peer.reconnect(); } catch(e) {}
+  }
+  S.groups.forEach(g => g.members.forEach(m => m.u !== S.me.u && link(m.u)));
+}
+function setup(c) {
+  const u = c.peer.slice(3);
+  c.on('open', () => {
+    conns[u] = c;
+    seen[u] = Date.now();
+    c.send({t:'hi', u:S.me.u, n:full(), a:S.me.a, gs:S.groups.map(g => g.id)});
+    flush(u);
+    render();
+  });
+  c.on('data', d => onMsg(u, d));
+  c.on('close', () => { if (conns[u] === c) delete conns[u]; render(); });
+  c.on('error', () => {});
+}
+const on = u => u === S.me.u || (conns[u] && conns[u].open && Date.now() - (seen[u] || 0) < 12000);
+setInterval(() => {
+  Object.values(conns).forEach(c => { try { c.open && c.send({t:'p'}); } catch(e) {} });
+  if (peer) retry();
+  render();
+}, 5000);
+
+function onMsg(u, d) {
+  seen[u] = Date.now();
+  const cn = conns[u];
+  const c = d.id && S.chs.find(x => x.id === d.id);
+  if (d.t === 'hi') {
+    const mine = [];
+    S.groups.forEach(g => {
+      if (d.gs.includes(g.id)) {
+        let m = g.members.find(x => x.u === u);
+        if (!m) g.members.push({u, n:d.n, a:d.a});
+        else { m.n = d.n; m.a = d.a; }
+        mine.push({id:g.id, name:g.name, members:g.members});
+      }
+    });
+    save();
+    cn.send({t:'g', gs:mine});
+    render();
+  } else if (d.t === 'g') {
+    d.gs.forEach(x => {
+      const g = G(x.id);
+      if (!g) return;
+      if (/^Gruppo /.test(g.name)) g.name = x.name;
+      x.members.forEach(m => {
+        if (!g.members.some(y => y.u === m.u)) g.members.push(m);
+        else if (m.u !== S.me.u) {
+          const y = g.members.find(y => y.u === m.u);
+          if (y.n === 'Atleta') Object.assign(y, m);
+        }
+      });
+      g.members.forEach(m => m.u !== S.me.u && link(m.u));
+    });
+    save();
+    render();
+  } else if (d.t === 'sc') {
+    applyScore(d.g, d.u, d.d, d.k);
+  } else if (d.t === 'chal') {
+    if (G(d.c.gid) && !S.chs.some(x => x.id === d.c.id)) {
+      S.chs.push({...d.c, dl: now() + d.c.dur, q:''});
+      save();
+      render();
+    }
+  } else if (d.t === 'sub' && c && c.from === S.me.u) {
+    c.st = 'pending'; c.rem = d.rem; c.reason = ''; c.vs = 0;
+    if (d.hasv) rx[d.id] = {p:[], type:d.type};
+    else { c.hasv = 0; c.vdel = 0; }
+    save();
+    render();
+  } else if (d.t === 'vc' && rx[d.id]) {
+
