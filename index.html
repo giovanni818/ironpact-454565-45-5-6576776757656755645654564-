@@ -148,3 +148,34 @@ function launch(){const t=$('#cT').value.trim(),g=cg(),n=+$('#cN').value;if(!t||
 sel.forEach(f=>{const c={id:uid()+uid(),gid:g.id,from:S.me.u,to:f,text:t,dur:n*$('#cU').value,rem:n*$('#cU').value,pen:+$('#cP').value||0,reward:+$('#cR').value||0,extra:$('#cX').value.trim(),vid:$('#cV').checked,st:'active',q:'chal',hasv:0};c.dl=now()+c.dur;S.chs.push(c);flush(f)});sel=[];save();rForm();render()}
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return(s>=86400?Math.floor(s/86400)+'g ':'')+String(Math.floor(s%86400/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const cdn=c=>`<b class=cdn data-id="${c.id}">${fmt(c.st==='ac
+const chip=(t,c)=>`<span class=chip style="background:${c}">${t}</span>`;
+function card(c){const me=c.to===S.me.u,mine=c.from===S.me.u,who=me?'Da '+esc(mem(c.gid,c.from).n):'Per '+esc(mem(c.gid,c.to).n);
+let h=`<div class=cd><div class=sub>${esc(G(c.gid)?G(c.gid).name:'')} · ${who}</div><h3>${esc(c.text)}</h3><div class=sub>Premio +${c.reward} pt · Penalità −${c.pen} pt${c.extra?' · '+esc(c.extra):''}${c.vid?' · 🎥 video':''}</div>`;
+if(c.st==='active')h+=`<div>⏱ ${cdn(c)}</div>${c.reason?`<div style="color:var(--rd)">Rifiutata: ${esc(c.reason)}</div>`:''}`;
+if(c.st==='active'&&me)h+=c.vid?`<label class="btn k w" style="display:block;text-align:center">Registra / allega video<input type=file accept="video/*" capture hidden onchange="subm('${c.id}',this.files[0])"></label>`:`<button class="btn k w" onclick="subm('${c.id}')">Segna come completata</button>`;
+if(c.st==='pending'){h+=chip('In attesa di verifica','var(--or)')+` ⏸ ${cdn(c)}`;if(me&&(c.q||(c.hasv&&!c.vs)))h+=' '+chip('In sincronizzazione P2P','var(--or)');
+if(mine){h+=c.hasv?`<video data-id="${c.id}" controls playsinline></video>`:'<p class=sub>Nessun video allegato.</p>';h+=`<input id="rj-${c.id}" placeholder="Motivo del rifiuto"><div class=row><button class="btn gr" onclick="appr('${c.id}')">Approva Video</button><button class="btn rd" onclick="rej('${c.id}')">Rifiuta Video</button></div>`}}
+if(c.st==='approved')h+=chip('Approvata','var(--gr)');if(c.st==='failed')h+=chip('Scaduta · penitenza','var(--rd)');
+if(c.vdel)h+=` ${chip('Video eliminato per risparmio memoria','var(--g)')}`;
+else if(c.hasv&&(c.st!=='pending'||!mine))h+=`<button class="btn w" style="color:var(--rd)" onclick="delV('${c.id}')">🗑 Elimina Video${c.vsz?' ('+MB(c.vsz)+')':''}</button>`;
+return h+'</div>'}
+function rList(){const A=S.chs.filter(c=>G(c.gid)),sec=(t,l)=>l.length?`<h3 style="margin:14px 4px 8px">${t}</h3>`+l.map(card).join(''):'';
+$('#chl').innerHTML=sec('Da Verificare',A.filter(c=>c.from===S.me.u&&c.st==='pending'))+sec('Le mie sfide',A.filter(c=>c.to===S.me.u&&['active','pending'].includes(c.st)))+sec('Lanciate',A.filter(c=>c.from===S.me.u&&c.st==='active'))+sec('Storico',A.filter(c=>['approved','failed'].includes(c.st)).reverse());
+document.querySelectorAll('video[data-id]').forEach(async v=>{const b=await vGet(v.dataset.id);if(b)v.src=URL.createObjectURL(b)})}
+async function subm(id,f){const c=S.chs.find(x=>x.id===id);c.st='pending';c.rem=Math.max(c.dl-now(),0);c.reason='';c.q='sub';c.vs=0;if(f){await vPut(id,f);c.hasv=1;c.vsz=f.size;c.vdel=0}save();render();flush(c.from)}
+function appr(id){const c=S.chs.find(x=>x.id===id);c.st='approved';c.q='ver';applyScore(c.gid,c.to,c.reward,id+'a');bcast({t:'sc',g:c.gid,u:c.to,d:c.reward,k:id+'a'},c.gid);save();render();flush(c.to)}
+function rej(id){const c=S.chs.find(x=>x.id===id);c.reason=$('#rj-'+id).value.trim()||'Prova non valida';c.st='active';c.dl=now()+Math.max(c.rem,0);c.q='ver';save();render();flush(c.to)}
+async function delV(id){const c=S.chs.find(x=>x.id===id);await vDel(id);c.hasv=0;c.vdel=1;save();render()}
+setInterval(()=>{if(!S.me)return;S.chs.forEach(c=>{if(c.st==='active'&&now()>c.dl&&(c.from===S.me.u||c.to===S.me.u)){c.st='failed';applyScore(c.gid,c.to,-c.pen,c.id+'f');if(c.from===S.me.u)bcast({t:'sc',g:c.gid,u:c.to,d:-c.pen,k:c.id+'f'},c.gid);save();render()}});
+document.querySelectorAll('.cdn').forEach(e=>{const c=S.chs.find(x=>x.id===e.dataset.id);if(!c)return;const v=c.st==='active'?c.dl-now():c.rem;e.textContent=fmt(v);e.style.color=c.st==='active'&&v<3e5?'var(--rd)':''})},1000);
+/* demo */
+function mkVid(){return new Promise(r=>{try{const cv=document.createElement('canvas');cv.width=160;cv.height=120;const x=cv.getContext('2d'),mr=new MediaRecorder(cv.captureStream(15)),p=[];mr.ondataavailable=e=>p.push(e.data);mr.onstop=()=>r(new Blob(p,{type:mr.mimeType||'video/webm'}));let f=0;const t=setInterval(()=>{x.fillStyle='#34C759';x.fillRect(0,0,160,120);x.fillStyle='#111';x.font='bold 22px sans-serif';x.fillText('DEMO '+f++,40,66)},66);mr.start();setTimeout(()=>{clearInterval(t);mr.stop()},1500)}catch(e){r(new Blob(['demo'],{type:'video/webm'}))}})}
+async function demo(){const A={u:'dm1',n:'Marco Rossi',a:'💪'},B={u:'dm2',n:'Giulia Bianchi',a:'🏃'},C={u:'dm3',n:'Luca Verdi',a:'⚽'};
+if(!G('demoP'))S.groups.push({id:'demoP',name:'Palestra',owner:S.me.u,members:[mm(),A,B]});if(!G('demoC'))S.groups.push({id:'demoC',name:'Calcetto',owner:S.me.u,members:[mm(),C,A]});
+S.sc.demoP={dm1:60,dm2:40,[S.me.u]:30};S.sc.demoC={dm3:50,dm1:20,[S.me.u]:10};S.cur='demoP';
+if(!S.tasks.length){S.tasks=[{id:'t1',t:'50 flessioni'},{id:'t2',t:'5 km di corsa'},{id:'t3',t:'2 min di plank'}];S.tm=mk(now())}
+const b=await mkVid();await vPut('dmc1',b);S.chs=S.chs.filter(c=>c.id!=='dmc1');S.chs.push({id:'dmc1',gid:'demoP',from:S.me.u,to:'dm1',text:'50 flessioni in 2 minuti',dur:36e5,rem:18e5,dl:0,pen:20,reward:20,extra:'Offri il caffè',vid:true,st:'pending',q:'',hasv:1,vsz:b.size,vs:1});
+save();closeM();rForm();render();go(1)}
+/* avvio */
+render();rForm();if(S.me)initP2P();else openProfile(true);
+</script></body></html>
